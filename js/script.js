@@ -11,11 +11,11 @@ const CONFIG = {
 
   // Save the Date Details (.ics calendar file generation)
   // EDIT THESE
-  eventTitle: "Bubu's Birthday Date Surprise! 🎂",
-  eventDescription: "Official birthday date invitation. Datang dengan mood happy, saya settle yang lain hehe.",
-  eventVenue: "Our favorite cozy restaurant",
-  eventStartDate: "20260718T180000", // Format: YYYYMMDDTHHMMSS
-  eventEndDate: "20260718T230000"   // Format: YYYYMMDDTHHMMSS
+  eventTitle: "Bubu's Birthday Date ! 🎂",
+  eventDescription: "Celebrate Birthday Kamuu wiwiwiwi",
+  eventVenue: "Grill Haven, Cyberjaya",
+  eventStartDate: "20260718T040000Z", // Format: YYYYMMDDTHHMMSS
+  eventEndDate: "20260718T060000Z"   // Format: YYYYMMDDTHHMMSS
 };
 
 
