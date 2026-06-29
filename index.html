@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Bubu! 🤍</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="A special birthday surprise page made for my favorite person.">
+  
+  <!-- Google Fonts: Elegant headings, clean copy, and a beautiful handwritten font for scrapbook details -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Particle Animation Canvas (Subtle floating hearts) -->
+  <canvas id="bg-particles-canvas"></canvas>
+
+  <!-- Background Audio File -->
+  <!-- EDIT THIS: Change the src value if you want to use a different audio file path -->
+  <audio id="birthday-audio" src="assets/music/our-song.mp3" loop></audio>
+
+  <!-- FLOATING MUSIC CONTROLLER -->
+  <div class="music-controller">
+    <button class="music-btn" id="music-toggle-btn" aria-label="Toggle Music">
+      <span class="music-tooltip" id="music-tooltip-text">Play Our Song</span>
+      <!-- Play Icon -->
+      <svg id="play-icon" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+      <!-- Pause Icon -->
+      <svg id="pause-icon" viewBox="0 0 24 24" style="display: none;">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Scrollable Content Container -->
+  <div class="main-content">
+
+    <!-- ==========================================
+         1. WELCOME / OPENING SURPRISE SECTION
+         ========================================== -->
+    <section class="hero-section" id="welcome">
+      <div class="hero-shapes">
+        <!-- Floating hearts in landing background -->
+        <span class="shape-heart" style="left: 15%; font-size: 1.5rem; animation-delay: 0s;">🤍</span>
+        <span class="shape-heart" style="left: 35%; font-size: 1.2rem; animation-delay: 4s;">🤍</span>
+        <span class="shape-heart" style="left: 75%; font-size: 1.8rem; animation-delay: 2s;">🤍</span>
+      </div>
+      
+      <div class="hero-box">
+        <h1 class="hero-title">Happy Birthday<br><span style="color: var(--color-romantic);">Allysha</span> 🤍</h1>
+        <p class="hero-subtitle"></p>
+        <button class="btn-romantic" id="open-surprise-btn">
+          Tekan sini baby 🎁
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         3. PHOTO GALLERY SECTION
+         ========================================== -->
+    <section id="gallery" class="reveal">
+      <h2 class="section-title">My Favorite Pictures of You</h2>
+      <p class="section-subtitle"></p>
+      
+      <div class="gallery-grid">
+        <!-- Polaroid Card 1 -->
+        <div class="polaroid-card">
+          <div class="polaroid-img-wrapper">
+            <!-- EDIT THIS: Update the image path if needed -->
+            <img src="assets/images/girlfriend-1.jpg" alt="Ni senyum yang selalu buat saya cair" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="img-fallback" style="display: none;">Comel ✨</div>
+          </div>
+          <div class="polaroid-caption">I</div>
+        </div>
+
+        <!-- Polaroid Card 2 -->
+        <div class="polaroid-card">
+          <div class="polaroid-img-wrapper">
+            <!-- EDIT THIS: Update the image path if needed -->
+            <img src="assets/images/girlfriend-2.jpg" alt="Entah kenapa gambar ni comel sangat" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="img-fallback" style="display: none;">Comel ✨</div>
+          </div>
+          <div class="polaroid-caption">Love</div>
+        </div>
+
+        <!-- Polaroid Card 3 -->
+        <div class="polaroid-card">
+          <div class="polaroid-img-wrapper">
+            <!-- EDIT THIS: Update the image path if needed -->
+            <img src="assets/images/girlfriend-3.jpg" alt="Gambar ni memang bubu coded" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="img-fallback" style="display: none;">Comel ✨</div>
+          </div>
+          <div class="polaroid-caption">You !</div>
+        </div>
+
+        
+
+        
+        
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         4. BIRTHDAY WISH CARD SECTION
+         ========================================== -->
+    <section id="wish-card-section" class="reveal">
+      <h2 class="section-title">Birthday Wish</h2>
+      <p class="section-subtitle"></p>
+      
+      <div class="wish-card-container" id="wish-card-container">
+        <div class="wish-card" id="wish-card">
+          
+          <!-- Card Front -->
+          <div class="wish-card-front">
+            <div class="gift-box-icon">🎂</div>
+            <h3>For you !!</h3>
+            <p>Tekan tau sayang hehehe...</p>
+          </div>
+          
+          <!-- Card Back -->
+          <div class="wish-card-back">
+            <div class="wish-card-back-header">Happy Birthday Sayang!</div>
+            <div class="wish-card-back-body">
+              "Happy birthday sayang. Saya harap hari ni awak rasa dihargai, disayangi, dan happy sangat-sangat. Terima kasih sebab selalu ada dengan saya, layan perangai saya, and still choose me even when I’m annoying sometimes. Saya mungkin tak pandai sangat nak susun ayat sweet, tapi saya betul-betul bersyukur ada awak dalam hidup saya. Semoga tahun ni bawa banyak benda baik untuk awak, banyak rezeki, banyak senyum, and less stress. I love you, bubu 🤍"
+            </div>
+            <!-- EDIT THIS: Customize your name here -->
+            <div class="wish-card-back-footer">From: encemboi</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ==========================================
+         6. CELEBRATION INVITATION SECTION
+         ========================================== -->
+    <section id="invitation-section" class="reveal">
+      <h2 class="section-title">Nak celebrate ?</h2>
+      <p class="section-subtitle">Please say yess</p>
+      
+      <div class="invitation-card">
+        <div class="invitation-header">
+          <h3>Bubu is invited 🎉</h3>
+          <p>Saya belanja awak okieee</p>
+        </div>
+        
+        <div class="invitation-details">
+          <!-- EDIT THIS: Date -->
+          <div class="invitation-row">
+            <span class="invitation-icon">📅</span>
+            <div>
+              <span class="invitation-label">Date:</span>
+              <span class="invitation-value" id="invite-date-text">Saturday, July 18, 2026</span>
+            </div>
+          </div>
+          <!-- EDIT THIS: Time -->
+          <div class="invitation-row">
+            <span class="invitation-icon">⏰</span>
+            <div>
+              <span class="invitation-label">Time:</span>
+              <span class="invitation-value" id="invite-time-text">12 PM onwards</span>
+            </div>
+          </div>
+          <!-- EDIT THIS: Place -->
+          <div class="invitation-row">
+            <span class="invitation-icon">📍</span>
+            <div>
+              <span class="invitation-label">Place:</span>
+              <span class="invitation-value" id="invite-venue-text">Grill Haven, Cyberjaya</span>
+            </div>
+          </div>
+          <div class="invitation-row">
+            <span class="invitation-icon">👗</span>
+            <div>
+              <span class="invitation-label">Dress code:</span>
+              <span class="invitation-value">Bebas, sebab pakai apa pun lawa</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="invitation-actions">
+          <!-- EDIT THIS: Replace with your actual location link (e.g. Google Maps URL) -->
+          <a href="https://www.google.com/maps/place/Grill+Haven+Cyberjaya/@2.9245532,101.6534091,17z/data=!3m1!4b1!4m6!3m5!1s0x31cdb7001f1c739b:0x879ad7589095b109!8m2!3d2.9245478!4d101.655984!16s%2Fg%2F11zbmvwjvs?entry=ttu&g_ep=EgoyMDI2MDYyMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn-secondary-romantic" id="open-location-btn">
+            Open location 📍
+          </a>
+          <button class="btn-romantic" id="save-date-btn">
+            Yes !
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         7. COUNTDOWN SECTION
+         ========================================== -->
+    <section id="countdown-sect" class="reveal">
+      <div class="countdown-section">
+        <h2 class="section-title">Countdown</h2>
+        <p class="section-subtitle">Sikit lagi okiee</p>
+        
+        <div class="countdown-container" id="countdown-timer">
+          <div class="countdown-box">
+            <span class="countdown-number" id="days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="minutes">00</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="seconds">00</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+        
+        <div id="celebration-message" style="display: none;" class="celebration-started-msg">
+          Okay, birthday date starts now 🎉
+        </div>
+      </div>
+    </section>
+
+
+    
+
+
+    <!-- ==========================================
+         9. FINAL SURPRISE SECTION
+         ========================================== -->
+    <section id="final-surprise" class="final-section reveal">
+      <div class="final-button-container">
+        <button class="btn-romantic" id="final-surprise-btn" style="font-size: 1.3rem; padding: 1.3rem 2.6rem;">
+          Last sekali, tekan ni 💖
+        </button>
+      </div>
+      
+      <div class="final-surprise-box" id="final-surprise-box">
+        <h2 class="final-message">I love you so so much </h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem; font-style: italic;">
+          Thank you for being you. Please stay happy, stay healthy, and stay with me hehe.
+        </p>
+        
+        <div class="couple-photo-wrapper">
+          <!-- EDIT THIS: Update the image path if needed -->
+          <img src="assets/images/couple-photo.jpg" alt="Us" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="img-fallback" style="display: none; height: 300px;">Us 🤍</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer>
+      <p>Made with 🤍 by you-know-who</p>
+      <p>&copy; 2026. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- Custom JavaScript Logic -->
+  <script src="js/script.js"></script>
+</body>
+</html>
